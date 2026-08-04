@@ -22,7 +22,7 @@ export function WorksSection() {
             <div className='color' />
           </div>
           <p className='pt-3 text-center sub-text'>
-            Some of my best work demos updated here..
+            Some of my best work demos updated here...
           </p>
         </div>
 
