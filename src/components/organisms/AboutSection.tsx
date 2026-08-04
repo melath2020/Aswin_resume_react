@@ -1,0 +1,80 @@
+export function AboutSection() {
+  return (
+    <section className="about-section" id="ABOUTUS">
+      <div className="container">
+        <h1 className="sub-title">
+          About Me
+          <div className="line">
+            <div className="color" />
+          </div>
+        </h1>
+        <p className="title-sub">
+          To Seek an Organization where my efforts and innovative ideas are valued for, and
+          environment with proffessionalism and chance given to prove my knowledge.
+        </p>
+        <div className="row">
+          <div className="col-md-4 col-sm-12">
+            <img src="/assets/profile-img-2.jpg" alt="Aswin Sudhakaran" className="img-prf" />
+          </div>
+          <div className="col-md-8 col-sm-12 right">
+            <h4>Software Developer &amp; Graphic Designer.</h4>
+            <p>
+              Iam a BMMC Graduate under University Of Calicut in 2019, Extremely motivated to
+              constantly develop my skills and grow professionally. I am confident in my ability
+              to come up with interesting new ideas and innovation to my firm and work hard to
+              achieve my goals.
+            </p>
+            <table className="table">
+              <tbody>
+                <tr>
+                  <td>
+                    <b>Birthday :</b> 04/09/1998
+                  </td>
+                  <td>
+                    <b>Age :</b> 27
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Website :</b> aswinsudhakaran.in
+                  </td>
+                  <td>
+                    <b>Degree :</b> BMMC
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>
+                      Mob :
+                      <br />
+                    </b>
+                    +91 8304802069 , 9846932069
+                  </td>
+                  <td>
+                    <b>
+                      Email:
+                      <br />
+                    </b>
+                    aswinsudhakaran98@gmail.com
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>City :</b> Vadakara, Calicut
+                  </td>
+                  <td>
+                    <b>Freelance :</b> Not Availiable at this moment
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              From Kozhikode Vadakara working as a Software Engineer (React.js) at AyataCommerce.
+              I have experience in several Multimedia and Software Projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
