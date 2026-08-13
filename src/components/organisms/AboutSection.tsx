@@ -1,37 +1,58 @@
 export function AboutSection() {
+  const calculateAge = (dob: string): number => {
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+
+    return age;
+  };
   return (
-    <section className="about-section" id="ABOUTUS">
-      <div className="container">
-        <h1 className="sub-title">
+    <section className='about-section' id='ABOUTUS'>
+      <div className='container'>
+        <h1 className='sub-title'>
           About Me
-          <div className="line">
-            <div className="color" />
+          <div className='line'>
+            <div className='color' />
           </div>
         </h1>
-        <p className="title-sub">
-          To Seek an Organization where my efforts and innovative ideas are valued for, and
-          environment with proffessionalism and chance given to prove my knowledge.
+        <p className='title-sub'>
+          To Seek an Organization where my efforts and innovative ideas are
+          valued for, and environment with proffessionalism and chance given to
+          prove my knowledge.
         </p>
-        <div className="row">
-          <div className="col-md-4 col-sm-12">
-            <img src="/assets/profile-img-2.jpg" alt="Aswin Sudhakaran" className="img-prf" />
+        <div className='row'>
+          <div className='col-md-4 col-sm-12'>
+            <img
+              src='/assets/profile-img-2.jpg'
+              alt='Aswin Sudhakaran'
+              className='img-prf'
+            />
           </div>
-          <div className="col-md-8 col-sm-12 right">
+          <div className='col-md-8 col-sm-12 right'>
             <h4>Software Developer &amp; Graphic Designer.</h4>
             <p>
-              Iam a BMMC Graduate under University Of Calicut in 2019, Extremely motivated to
-              constantly develop my skills and grow professionally. I am confident in my ability
-              to come up with interesting new ideas and innovation to my firm and work hard to
-              achieve my goals.
+              Iam a BMMC Graduate under University Of Calicut in 2019, Extremely
+              motivated to constantly develop my skills and grow professionally.
+              I am confident in my ability to come up with interesting new ideas
+              and innovation to my firm and work hard to achieve my goals.
             </p>
-            <table className="table">
+            <table className='table'>
               <tbody>
                 <tr>
                   <td>
                     <b>Birthday :</b> 04/09/1998
                   </td>
                   <td>
-                    <b>Age :</b> 27
+                    <b>Age :</b> {calculateAge('1998-09-04')}
                   </td>
                 </tr>
                 <tr>
@@ -69,8 +90,9 @@ export function AboutSection() {
               </tbody>
             </table>
             <p>
-              From Kozhikode Vadakara working as a Software Engineer (React.js) at AyataCommerce.
-              I have experience in several Multimedia and Software Projects.
+              From Kozhikode Vadakara working as a Software Engineer (React.js)
+              at AyataCommerce. I have experience in several Multimedia and
+              Software Projects.
             </p>
           </div>
         </div>
