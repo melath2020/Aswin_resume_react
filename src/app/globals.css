@@ -8,7 +8,9 @@
     font-size: 18px;
 }
 
-
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 
 /* mobile-nav */
@@ -737,4 +739,13 @@ textarea:focus
 }
 
 
-
+.fx { padding-block: 4.5rem; border-top: 1px solid var(--border); }
+.fx-wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+.fx-title { font-size: 1.5rem; color: var(--blue); margin-bottom: 2rem; }
+.fx-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.fx-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 12px; padding: 1.4rem 1.4rem 1.5rem; }
+.fx-num { display: block; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.6rem; }
+.fx-card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.fx-card p { color: var(--muted); font-size: 0.95rem; }
+.fx-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; list-style: none; }
+.fx-chips li { padding: 0.28rem 0.8rem; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; font-size: 0.84rem; }
