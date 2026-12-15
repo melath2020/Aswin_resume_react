@@ -18,7 +18,7 @@ export function AboutSection() {
     return age;
   };
   return (
-    <section className='about-section mb-5 mt-5' id='ABOUTUS'>
+    <section className='about-section mb-3 mt-5' id='ABOUTUS'>
       <div className='container'>
         <h1 className='sub-title'>
           About Me

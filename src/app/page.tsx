@@ -9,6 +9,7 @@ import { ContactSection } from '@/components/organisms/ContactSection';
 import { Footer } from '@/components/organisms/Footer';
 import { TechSlider } from '@/components/organisms/TechSlider';
 import { FocusSection } from '@/components/organisms/AboutSection/FocusSection';
+import { AIDevelopmentSection } from '@/components/organisms/AIDevelopmentSection';
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <TechSlider />
       <PdfSection />
       <AboutSection />
+      <AIDevelopmentSection/>
       <ExperienceSection />
       <WorksSection />
       <ContactSection />
