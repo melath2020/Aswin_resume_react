@@ -20,6 +20,21 @@ type Msg = { role: 'user' | 'assistant'; text: string };
 const FAQ: { keys: string[]; answer: string }[] = [
   {
     keys: [
+      'hi',
+      'hello',
+      'hey',
+      'hai',
+      'hii',
+      'heyy',
+      'good morning',
+      'good afternoon',
+      'good evening',
+    ],
+    answer:
+      "Hi there! Welcome to Aswin's portfolio. Feel free to ask me about his skills, experience, projects, or contact details!",
+  },
+  {
+    keys: [
       'who are you',
       'who is aswin',
       'about',
