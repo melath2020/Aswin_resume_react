@@ -68,8 +68,8 @@ export function AIDevelopmentSection() {
           </h1>
 
           <p className=' mt-3  text-sm leading-7 text-gray-500 md:text-base'>
-            The future belongs to engineers who understand technology, not just
-            those who use AI.
+            Building with AI is powerful. Understanding the technology behind it
+            is essential.
           </p>
         </div>
 

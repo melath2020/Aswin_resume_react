@@ -1,0 +1,377 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import styles from '../VoiceAssistant.module.css';
+
+const MicIcon = () => (
+  <svg
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'>
+    <rect x='9' y='3' width='6' height='11' rx='3' />
+    <path d='M5 11a7 7 0 0 0 14 0M12 18v3' />
+  </svg>
+);
+
+type Msg = { role: 'user' | 'assistant'; text: string };
+
+const FAQ: { keys: string[]; answer: string }[] = [
+  {
+    keys: [
+      'who are you',
+      'who is aswin',
+      'about',
+      'yourself',
+      'introduce',
+      'profile',
+    ],
+    answer:
+      'Aswin is a frontend engineer who started in graphic design and multimedia and now builds modern web applications and composable commerce products.',
+  },
+  {
+    keys: [
+      'stack',
+      'tech stack',
+      'technology',
+      'react',
+      'next',
+      'typescript',
+      'skills',
+      'tools',
+      'languages',
+    ],
+    answer:
+      'His main stack includes HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Redux, REST APIs and Chart.js.',
+  },
+  {
+    keys: [
+      'commercetools',
+      'headless',
+      'composable',
+      'coveo',
+      'amplience',
+      'contentstack',
+      'bff',
+      'ecommerce',
+    ],
+    answer:
+      'He works with composable commerce technologies, including commercetools, BFF architecture, Coveo, Amplience and Contentstack.',
+  },
+  {
+    keys: ['experience', 'years', 'how long', 'career', 'professional'],
+    answer:
+      'He has over four years of professional experience in frontend development, building React and Next.js applications.',
+  },
+  {
+    keys: [
+      'company',
+      'ayata',
+      'job',
+      'employer',
+      'where does he work',
+      'currently working',
+    ],
+    answer:
+      'He currently works at Ayata Commerce in Kochi, Kerala, as a Software Developer focused on React.js.',
+  },
+  {
+    keys: ['the bridge', 'bridge', 'dashboard', 'service management'],
+    answer:
+      'The Bridge is a service management dashboard built with React, TypeScript and Tailwind CSS. It helps users manage incidents and service requests.',
+  },
+  {
+    keys: [
+      'thank you',
+      'thanks',
+      'thankyou',
+      'thx',
+      'ok thankyou',
+      'okay thanks',
+      'ok',
+    ],
+    answer:
+      "You're welcome! Thanks for visiting Aswin's portfolio. Have a great day!",
+  },
+  {
+    keys: ['invotool', 'invoice', 'billing'],
+    answer:
+      'Invotool is an invoice generation product. You can explore it through the experience section of his portfolio.',
+  },
+  {
+    keys: [
+      'projects',
+      'built',
+      'developed',
+      'applications',
+      'portfolio projects',
+    ],
+    answer:
+      'Aswin has worked on frontend applications, composable commerce solutions, internal dashboards and invoice generation tools. Explore the Projects and Experience sections of his portfolio for more details.',
+  },
+  {
+    keys: [
+      'ai',
+      'artificial intelligence',
+      'development philosophy',
+      'ai development',
+    ],
+    answer:
+      'Aswin believes in AI-assisted, human-led engineering. He uses AI to improve productivity while emphasizing strong technical fundamentals, code quality and problem-solving skills.',
+  },
+  {
+    keys: [
+      'freelance',
+      'available',
+      'hire',
+      'hiring',
+      'availability',
+      'collaboration',
+      'work with',
+    ],
+    answer:
+      'Interested in working with Aswin? For freelance enquiries and collaborations, call +91 9846932069 or WhatsApp +91 8304802069 directly.',
+  },
+  {
+    keys: ['contact', 'email', 'reach', 'mail', 'phone', 'call', 'whatsapp'],
+    answer:
+      'You can reach him by email at aswinsudhakaran98@gmail.com, call +91 9846932069, WhatsApp +91 8304802069, or through the contact section of this site.',
+  },
+  {
+    keys: [
+      'education',
+      'degree',
+      'college',
+      'study',
+      'university',
+      'qualification',
+    ],
+    answer:
+      'He holds a BMMC degree from the University of Calicut, graduating in 2019.',
+  },
+  {
+    keys: ['frontend', 'front end', 'specialization', 'speciality'],
+    answer:
+      'He specializes in frontend development, particularly React.js, Next.js, TypeScript, reusable components and responsive user interfaces.',
+  },
+  {
+    keys: ['backend', 'api', 'integration', 'rest api', 'authentication'],
+    answer:
+      'He has experience integrating REST APIs, handling authentication, managing application state, data fetching and error handling.',
+  },
+  {
+    keys: ['git', 'github', 'bitbucket', 'gitlab', 'version control', 'jira'],
+    answer:
+      'He uses Git, GitHub, Bitbucket, GitLab and Jira for version control, collaboration and project management.',
+  },
+  {
+    keys: ['design', 'responsive', 'ui', 'ux', 'interface', 'mobile'],
+    answer:
+      'He builds responsive, reusable and user-friendly interfaces using React, TypeScript, Tailwind CSS and component-based architecture.',
+  },
+  {
+    keys: ['agile', 'scrum', 'methodology', 'teamwork', 'team'],
+    answer:
+      'He works with Agile development practices, collaborating with designers, backend developers and project teams.',
+  },
+];
+
+const FALLBACK =
+  "I'm not sure about that. Try asking about his skills, experience, projects, AI development or contact details.";
+
+const SUGGESTIONS = [
+  'Tell me about Aswin',
+  "What's his tech stack?",
+  'How much experience does he have?',
+  'How does he use AI in development?',
+  'How can I contact him?',
+];
+
+function answer(q: string) {
+  const text = q.toLowerCase();
+  let best = { score: 0, answer: FALLBACK };
+  for (const f of FAQ) {
+    const score = f.keys.filter((k) => text.includes(k)).length;
+    if (score > best.score) best = { score, answer: f.answer };
+  }
+  return best.answer;
+}
+
+export default function VoiceAssistant() {
+  const [open, setOpen] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [hasMic, setHasMic] = useState(false);
+  const [input, setInput] = useState('');
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [speaking, setSpeaking] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  const recRef = useRef<any>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+
+  function ask(q: string) {
+    if (!q.trim()) return;
+    setMsgs((m) => [...m, { role: 'user', text: q }]);
+    setThinking(true);
+    setTimeout(() => {
+      const a = answer(q);
+      setMsgs((m) => [...m, { role: 'assistant', text: a }]);
+      setThinking(false);
+      speak(a);
+    }, 600);
+  }
+
+  function speak(text: string) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-IN';
+    u.onstart = () => setSpeaking(true);
+    u.onend = () => setSpeaking(false);
+    u.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(u);
+  }
+
+  function stopSpeaking() {
+    window.speechSynthesis?.cancel();
+    setSpeaking(false);
+  }
+
+  useEffect(() => {
+    const SR =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
+    if (SR) {
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      rec.interimResults = false;
+      rec.onresult = (e: any) => ask(e.results[0][0].transcript);
+      rec.onend = () => setListening(false);
+      rec.onerror = () => setListening(false);
+      recRef.current = rec;
+      setHasMic(true);
+    }
+    return () => window.speechSynthesis?.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
+  }, [msgs]);
+
+  function toggleMic() {
+    if (listening) return recRef.current?.stop();
+    window.speechSynthesis?.cancel();
+    try {
+      recRef.current?.start();
+      setListening(true);
+    } catch {}
+  }
+
+  return (
+    <div className={styles.root}>
+      {open && (
+        <div
+          className={styles.panel}
+          role='dialog'
+          aria-label='Voice assistant'>
+          <div className={styles.header}>
+            <span>Ask about Aswin</span>
+            <span className={styles.status}>
+              {listening && 'Listening…'}
+              {speaking && (
+                <>
+                  <span className={styles.bars} aria-hidden='true'>
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <button
+                    type='button'
+                    className={styles.stop}
+                    onClick={stopSpeaking}>
+                    Stop
+                  </button>
+                </>
+              )}
+            </span>
+          </div>
+
+          <div ref={logRef} className={styles.log} aria-live='polite'>
+            {msgs.length === 0 && (
+              <p className={styles.hint}>
+                {hasMic
+                  ? 'Tap the mic, or pick a question below.'
+                  : 'Pick a question below or type one.'}
+              </p>
+            )}
+            {msgs.map((m, i) => (
+              <div
+                key={i}
+                className={`${styles.msg} ${m.role === 'user' ? styles.user : styles.assistant}`}>
+                {m.text}
+              </div>
+            ))}
+            {thinking && (
+              <div
+                className={`${styles.msg} ${styles.assistant}`}
+                aria-label='Thinking'>
+                <span className={styles.dots}>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className={styles.chips}>
+            {SUGGESTIONS.map((s) => (
+              <button
+                key={s}
+                type='button'
+                className={styles.chip}
+                onClick={() => ask(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+
+          <form
+            className={styles.form}
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask(input);
+              setInput('');
+            }}>
+            {hasMic && (
+              <button
+                type='button'
+                onClick={toggleMic}
+                aria-label={listening ? 'Stop listening' : 'Speak'}
+                className={`${styles.mic} ${listening ? styles.rec : ''}`}>
+                <MicIcon />
+              </button>
+            )}
+            <input
+              className={styles.input}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder='Type a question'
+              aria-label='Question'
+            />
+          </form>
+        </div>
+      )}
+
+      <button
+        type='button'
+        className={styles.fab}
+        onClick={() => setOpen(!open)}
+        aria-label={open ? 'Close voice assistant' : 'Open voice assistant'}>
+        {open ? <span style={{ fontSize: 20 }}>✕</span> : <MicIcon />}
+      </button>
+    </div>
+  );
+}

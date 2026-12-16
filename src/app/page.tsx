@@ -10,6 +10,8 @@ import { Footer } from '@/components/organisms/Footer';
 import { TechSlider } from '@/components/organisms/TechSlider';
 import { FocusSection } from '@/components/organisms/AboutSection/FocusSection';
 import { AIDevelopmentSection } from '@/components/organisms/AIDevelopmentSection';
+import CurrentWork from '@/components/organisms/CurrentWork';
+import VoiceAssistant from '@/components/organisms/VoiceAssistant';
 
 export default function Home() {
   return (
@@ -20,10 +22,12 @@ export default function Home() {
       <TechSlider />
       <PdfSection />
       <AboutSection />
+      <CurrentWork/>
       <AIDevelopmentSection/>
       <ExperienceSection />
       <WorksSection />
       <ContactSection />
+       <VoiceAssistant />
       <Footer />
     </>
   );
