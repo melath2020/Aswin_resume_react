@@ -12,6 +12,7 @@ import { FocusSection } from '@/components/organisms/AboutSection/FocusSection';
 import { AIDevelopmentSection } from '@/components/organisms/AIDevelopmentSection';
 import CurrentWork from '@/components/organisms/CurrentWork';
 import VoiceAssistant from '@/components/organisms/VoiceAssistant';
+import ResumeCard from '@/components/organisms/ResumeCard';
 
 export default function Home() {
   return (
@@ -20,7 +21,8 @@ export default function Home() {
       <Header brandLabel='Asw.' />
       <HeroSection />
       <TechSlider />
-      <PdfSection />
+      <ResumeCard/>
+      {/* <PdfSection /> */}
       <AboutSection />
       <CurrentWork/>
       <AIDevelopmentSection/>
