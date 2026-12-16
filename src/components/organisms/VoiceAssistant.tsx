@@ -233,6 +233,27 @@ const FAQ: { keys: string[]; answer: string }[] = [
       'He builds responsive, reusable and user-friendly interfaces using React, TypeScript, Tailwind CSS and component-based architecture.',
   },
   {
+    keys: [
+      'contact',
+      'contact details',
+      'contact number',
+      'phone',
+      'phone number',
+      'mobile number',
+      'mobile',
+      'number',
+      'call',
+      'email',
+      'email address',
+      'mail',
+      'reach',
+      'whatsapp',
+      'get in touch',
+    ],
+    answer:
+      'You can reach Aswin by email at aswinsudhakaran98@gmail.com, call +91 9846932069, or WhatsApp +91 8304802069. You can also use the contact form on this website.',
+  },
+  {
     keys: ['agile', 'scrum', 'methodology', 'teamwork', 'team'],
     answer:
       'He works with Agile development practices, collaborating with designers, backend developers and project teams.',
