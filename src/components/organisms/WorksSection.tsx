@@ -95,7 +95,7 @@ export function WorksSection() {
         <div className='mt-8 text-center'>
           <Link
             href='/works'
-            className='inline-block rounded bg-[#c8452b] px-6 py-2.5 text-[13px] text-white transition-colors hover:bg-[#b33c24]'>
+            className='no-underline inline-block rounded bg-[#c8452b] px-6 py-2.5 text-[13px] text-white transition-colors hover:bg-[#b33c24]'>
             View More
           </Link>
         </div>
