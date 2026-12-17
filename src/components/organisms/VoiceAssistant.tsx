@@ -272,12 +272,44 @@ const SUGGESTIONS = [
 ];
 
 function answer(q: string) {
-  const text = q.toLowerCase();
+  const text = q.toLowerCase().trim();
+
+  // 1. Contact intent gets highest priority
+  const contactKeywords = [
+    'contact',
+    'contact number',
+    'phone',
+    'phone number',
+    'mobile number',
+    'mobile',
+    'call',
+    'whatsapp',
+    'reach',
+    'get in touch',
+    'email',
+    'hire',
+  ];
+
+  if (contactKeywords.some((keyword) => text.includes(keyword))) {
+    return 'You can contact Aswin directly at +91 9846932069. For WhatsApp, reach him at +91 8304802069. You can also email him at aswinsudhakaran98@gmail.com.';
+  }
+
+  // 2. Match greetings as complete words
+  if (/^(hi|hii|hai|hello|hey|heyy)[!. ]*$/i.test(text)) {
+    return "Hi there! Welcome to Aswin's portfolio. Feel free to ask me about his skills, experience, projects, or contact details!";
+  }
+
+  // 3. Match remaining FAQ questions
   let best = { score: 0, answer: FALLBACK };
+
   for (const f of FAQ) {
     const score = f.keys.filter((k) => text.includes(k)).length;
-    if (score > best.score) best = { score, answer: f.answer };
+
+    if (score > best.score) {
+      best = { score, answer: f.answer };
+    }
   }
+
   return best.answer;
 }
 
