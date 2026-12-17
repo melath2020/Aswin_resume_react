@@ -31,7 +31,7 @@ export function SocialLinks({ className, variant = 'default' }: Props) {
     variant === 'contact' ? [...links, ...contactExtraLinks] : links;
 
   return (
-    <div className={`flex items-center gap-3 ${className ?? ''}`}>
+    <div className={`  ${className ?? ''}`}>
       {allLinks.map((l) => (
         <a
           key={l.href}

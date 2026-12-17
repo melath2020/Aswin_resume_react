@@ -162,6 +162,7 @@ export function ContactSection() {
             <small className='mb-3 block text-[0.7rem] uppercase tracking-widest text-[#a09792]'>
               Follow me
             </small>
+
             <SocialLinks className='media-icons' variant='contact' />
           </div>
         </aside>
