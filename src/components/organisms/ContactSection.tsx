@@ -237,19 +237,18 @@ export function ContactSection() {
               </label>
             </div>
             <div className='text-center'>
-             <button
-  type="submit"
-  disabled={status === 'sending'}
-  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[10px] border-0 bg-[#c8452b] px-8 py-3.5 font-semibold text-white shadow-none outline-none transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
->
-  {status === 'sending' ? 'Sending...' : 'Send Message'}
-</button>
+              <button
+                type='submit'
+                disabled={status === 'sending'}
+                className='mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[10px] border-0 bg-[#c8452b] px-8 py-3.5 font-semibold text-white shadow-none outline-none transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto'>
+                {status === 'sending' ? 'Sending...' : 'Send Message'}
+              </button>
             </div>
 
             <p
               role='status'
               aria-live='polite'
-              className='mt-4 min-h-5 text-sm'>
+              className='mt-4 min-h-5 text-sm text-center'>
               {status === 'success' && (
                 <span className='text-green-700'>
                   Message sent successfully!
