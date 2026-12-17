@@ -294,7 +294,7 @@ function answer(q: string) {
     return 'You can contact Aswin directly at +91 9846932069. For WhatsApp, reach him at +91 8304802069. You can also email him at aswinsudhakaran98@gmail.com.';
   }
 
-  // 2. Match greetings as complete words
+  // 2. Match greeting
   if (/^(hi|hii|hai|hello|hey|heyy)[!. ]*$/i.test(text)) {
     return "Hi there! Welcome to Aswin's portfolio. Feel free to ask me about his skills, experience, projects, or contact details!";
   }
