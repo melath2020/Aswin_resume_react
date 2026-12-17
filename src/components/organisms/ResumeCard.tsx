@@ -2,7 +2,7 @@ export default function ResumeCard() {
   return (
     <section
       aria-labelledby='resume-title'
-      className='mx-auto my-10 flex max-w-3xl flex-col items-stretch gap-5 rounded border border-orange-100 bg-white p-6 text-center shadow-[inset_5px_0_0_0_#ea580c] sm:flex-row sm:items-center sm:justify-between sm:text-left'>
+      className='mx-auto my-10 flex items-center justify-center max-w-3xl flex-col  gap-5 rounded border border-orange-100 bg-white p-6 text-center shadow-[inset_5px_0_0_0_#ea580c] sm:flex-row sm:items-center sm:justify-between sm:text-left'>
       <div>
         <h6
           id='resume-title'
