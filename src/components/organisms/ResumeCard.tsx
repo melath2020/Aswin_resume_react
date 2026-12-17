@@ -2,8 +2,8 @@ export default function ResumeCard() {
   return (
     <section
       aria-labelledby='resume-title'
-      className='mx-auto my-10 flex  max-w-3xl flex-col  gap-5 rounded border border-orange-100 bg-white p-6 items-center justify-center text-center shadow-[inset_5px_0_0_0_#ea580c] sm:flex-row sm:items-center sm:justify-between sm:text-left'>
-      <div>
+      className='mx-auto my-10 flex w-full max-w-3xl flex-col items-center justify-center gap-2 rounded border border-orange-100 bg-white p-6 text-center shadow-[inset_5px_0_0_0_#ea580c]'>
+      <div className='w-full'>
         <h6
           id='resume-title'
           className='mb-1 text-lg font-semibold text-stone-900'>
@@ -18,10 +18,8 @@ export default function ResumeCard() {
 
       <a
         href='/assets/Resume/AswinSResume.pdf'
-        target='_blank'
-        rel='noopener noreferrer'
         download='AswinS-Resume.pdf'
-        className='group inline-flex h-12 w-44 shrink-0 items-center justify-center gap-2.5 rounded-full bg-orange-600 px-6 font-semibold text-white no-underline transition-colors hover:bg-orange-700 hover:no-underline'>
+        className='group inline-flex h-12 w-44 shrink-0 items-center justify-center gap-2.5 rounded-full bg-orange-600 px-6 font-semibold text-white no-underline transition-colors hover:bg-orange-700 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600'>
         <svg
           viewBox='0 0 24 24'
           aria-hidden='true'
