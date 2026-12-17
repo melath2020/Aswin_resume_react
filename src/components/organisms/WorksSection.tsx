@@ -29,7 +29,9 @@ export function WorksSection() {
               <div className='color' />
             </div>
             <p className='pt-3 text-center sub-text'>
-              Some of my best work demos updated here...
+              Selected project demos showcasing my development experience. Some
+              live projects cannot be shared publicly due to client
+              confidentiality and company policies.
             </p>
           </div>
 
