@@ -338,13 +338,36 @@ export default function VoiceAssistant() {
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return;
+
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-IN';
-    u.onstart = () => setSpeaking(true);
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
+
+    const voices = window.speechSynthesis.getVoices();
+
+    // Prefer an Indian English voice
+    const selectedVoice =
+      voices.find(
+        (voice) =>
+          voice.lang === 'en-IN' && voice.name.toLowerCase().includes('female'),
+      ) ||
+      voices.find((voice) => voice.lang === 'en-IN') ||
+      voices.find((voice) => voice.lang.startsWith('en'));
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
+    }
+
+    utterance.lang = 'en-IN';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+
+    window.speechSynthesis.speak(utterance);
   }
 
   function stopSpeaking() {
