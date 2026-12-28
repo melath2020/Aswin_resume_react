@@ -367,6 +367,38 @@ export default function VoiceAssistant() {
   const recRef = useRef<any>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
+  function cleanChatResponse(text: string): string {
+    return (
+      text
+        // Remove code blocks
+        .replace(/```[\s\S]*?```/g, ' ')
+
+        // Convert Markdown links to readable text
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+
+        // Remove Markdown headings
+        .replace(/^\s*#{1,6}\s*/gm, '')
+
+        // Remove bold and italic formatting
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/__(.*?)__/g, '$1')
+        .replace(/\*(.*?)\*/g, '$1')
+        .replace(/_(.*?)_/g, '$1')
+
+        // Remove bullet and numbered list markers
+        .replace(/^\s*[-*+]\s+/gm, '')
+        .replace(/^\s*\d+[.)]\s+/gm, '')
+
+        // Remove unwanted Markdown and special characters
+        .replace(/[`~#>|\\]/g, '')
+
+        // Remove repeated spaces and blank lines
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{2,}/g, '\n')
+        .trim()
+    );
+  }
+
   async function ask(q: string) {
     const question = q.trim();
 
@@ -398,12 +430,12 @@ export default function VoiceAssistant() {
         throw new Error('Invalid Gemini response');
       }
 
-      finalAnswer = data.answer;
+      finalAnswer = cleanChatResponse(data.answer);
     } catch (error) {
       console.error('Gemini error:', error);
 
       // 2. Gemini fails: check existing FAQ
-      finalAnswer = answer(question) ?? FALLBACK;
+      finalAnswer = cleanChatResponse(answer(question) ?? FALLBACK);
     }
 
     // 3. Display and speak response
