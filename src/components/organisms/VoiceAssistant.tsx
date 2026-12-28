@@ -425,14 +425,32 @@ export default function VoiceAssistant() {
 
     const voices = window.speechSynthesis.getVoices();
 
-    // Prefer an Indian English voice
+    // Prefer female Indian English voices
+    const femaleVoiceKeywords = [
+      'female',
+      'woman',
+      'heera',
+      'priya',
+      'kalpana',
+    ];
+
     const selectedVoice =
       voices.find(
         (voice) =>
-          voice.lang === 'en-IN' && voice.name.toLowerCase().includes('female'),
+          voice.lang.toLowerCase() === 'en-in' &&
+          femaleVoiceKeywords.some((keyword) =>
+            voice.name.toLowerCase().includes(keyword),
+          ),
       ) ||
-      voices.find((voice) => voice.lang === 'en-IN') ||
-      voices.find((voice) => voice.lang.startsWith('en'));
+      voices.find(
+        (voice) =>
+          voice.lang.toLowerCase().startsWith('en') &&
+          femaleVoiceKeywords.some((keyword) =>
+            voice.name.toLowerCase().includes(keyword),
+          ),
+      ) ||
+      voices.find((voice) => voice.lang.toLowerCase() === 'en-in') ||
+      voices.find((voice) => voice.lang.toLowerCase().startsWith('en'));
 
     const utterance = new SpeechSynthesisUtterance(spokenText);
 
