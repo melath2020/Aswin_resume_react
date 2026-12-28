@@ -15,16 +15,27 @@ export function Header({ basePath = '', brandLabel = 'Asw.' }: Props) {
 
   return (
     <>
-      <section className="header-section header">
-        <div className="container">
-          <div className="head-text">
-            <div className="row">
-              <div className="col-md-3 col-sm-12">{brandLabel}</div>
-              <div className="col-md-9 col-sm-12">
-                <NavLinks className="menu" basePath={basePath} />
-                <span className="menu-mob">
-                  <i className="fa-solid fa-bars" onClick={open} style={{ cursor: 'pointer' }} />
-                  <i className="fa-solid fa-xmark" id="close-btn" />
+      <section className='header-section header'>
+        <div className='container'>
+          <div className='head-text'>
+            <div className='row'>
+              <div className='col-md-3 col-sm-12'>{brandLabel}</div>
+              <div className='col-md-9 col-sm-12'>
+                <NavLinks className='menu' basePath={basePath} />
+                <span className='menu-mob'>
+                  {isOpen ? (
+                    <i
+                      className='fa-solid fa-xmark'
+                      onClick={close}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  ) : (
+                    <i
+                      className='fa-solid fa-bars'
+                      onClick={open}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  )}
                 </span>
               </div>
             </div>
@@ -34,19 +45,29 @@ export function Header({ basePath = '', brandLabel = 'Asw.' }: Props) {
 
       {/* header-section (sticky) */}
       <section
-        className="header-section header"
-        id="navbar-header"
-        style={{ top: scrolled ? 0 : -250 }}
-      >
-        <div className="container">
-          <div className="head-text">
-            <div className="row">
-              <div className="col-md-3 col-sm-12">{brandLabel}</div>
-              <div className="col-md-9 col-sm-12">
-                <NavLinks className="menu" basePath={basePath} />
-                <span className="menu-mob">
-                  <i className="fa-solid fa-bars" onClick={open} style={{ cursor: 'pointer' }} />
-                  <i className="fa-solid fa-xmark" id="close-btns" />
+        className='header-section header'
+        id='navbar-header'
+        style={{ top: scrolled ? 0 : -250 }}>
+        <div className='container'>
+          <div className='head-text'>
+            <div className='row'>
+              <div className='col-md-3 col-sm-12'>{brandLabel}</div>
+              <div className='col-md-9 col-sm-12'>
+                <NavLinks className='menu' basePath={basePath} />
+                <span className='menu-mob'>
+                  {isOpen ? (
+                    <i
+                      className='fa-solid fa-xmark'
+                      onClick={close}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  ) : (
+                    <i
+                      className='fa-solid fa-bars'
+                      onClick={open}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  )}
                 </span>
               </div>
             </div>
@@ -56,14 +77,9 @@ export function Header({ basePath = '', brandLabel = 'Asw.' }: Props) {
 
       {/* mobile-nav */}
       {isOpen && (
-        <div className="mobile-nav-wrapper" style={{ display: 'block' }}>
-          <div className="mobile-nav">
+        <div className='mobile-nav-wrapper' style={{ display: 'block' }}>
+          <div className='mobile-nav'>
             <NavLinks basePath={basePath} />
-            <i
-              className="fa-solid fa-xmark"
-              onClick={close}
-              style={{ cursor: 'pointer', marginTop: '0.5rem' }}
-            />
           </div>
         </div>
       )}

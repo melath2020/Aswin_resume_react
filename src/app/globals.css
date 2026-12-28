@@ -43,7 +43,7 @@
 
 .mobile-nav {
     display: flex;
-    flex-flow: column;
+    flex-direction: column;
     width: 90%;
     align-items: center;
     justify-content: center;
@@ -58,6 +58,8 @@
 }
 
 .mobile-nav a {
+    display: block;
+    text-align: center;
     font-weight: 600;
     color: rgb(117, 115, 115);
     text-decoration: none;
