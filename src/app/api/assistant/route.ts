@@ -2,7 +2,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 import { aswinKnowledge } from '../../../data/aswinKnowledge';
-import { experience } from '../../../data/experience';
 const apiKey = process.env.GEMINI_API_KEY;
 
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
