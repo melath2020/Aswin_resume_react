@@ -271,7 +271,7 @@ const SUGGESTIONS = [
   'How can I contact him?',
 ];
 
-function answer(q: string) {
+function answer(q: string): string | null {
   const text = q.toLowerCase().trim();
 
   // 1. Contact intent gets highest priority
@@ -294,12 +294,12 @@ function answer(q: string) {
     return 'You can contact Aswin directly at +91 9846932069. For WhatsApp, reach him at +91 8304802069. You can also email him at aswinsudhakaran98@gmail.com.';
   }
 
-  // 2. Match greeting
+  // 2. Greeting
   if (/^(hi|hii|hai|hello|hey|heyy)[!. ]*$/i.test(text)) {
     return "Hi there! Welcome to Aswin's portfolio. Feel free to ask me about his skills, experience, projects, or contact details!";
   }
 
-  // 3. Match remaining FAQ questions
+  // 3. Match FAQ
   let best = { score: 0, answer: FALLBACK };
 
   for (const f of FAQ) {
@@ -310,7 +310,50 @@ function answer(q: string) {
     }
   }
 
-  return best.answer;
+  // Return null when no FAQ matches
+  return best.score > 0 ? best.answer : null;
+}
+
+function cleanTextForSpeech(text: string): string {
+  return (
+    text
+      // Remove fenced code blocks
+      .replace(/```[\s\S]*?```/g, ' ')
+
+      // Remove inline code formatting
+      .replace(/`([^`]+)`/g, '$1')
+
+      // Remove block comments
+      .replace(/\/\*[\s\S]*?\*\//g, ' ')
+
+      // Remove HTML/JSX tags
+      .replace(/<[^>]*>/g, ' ')
+
+      // Remove Markdown links but retain their labels
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+
+      // Remove Markdown headings
+      .replace(/^\s*#{1,6}\s*/gm, '')
+
+      // Remove bold and italic formatting
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/__(.*?)__/g, '$1')
+      .replace(/\*(.*?)\*/g, '$1')
+      .replace(/_(.*?)_/g, '$1')
+
+      // Remove URLs
+      .replace(/https?:\/\/\S+/gi, ' ')
+
+      // Remove unwanted special characters
+      .replace(/[#$*_~|<>{}\[\]\\\/`]/g, ' ')
+
+      // Remove repeated punctuation
+      .replace(/([!?.,])\1+/g, '$1')
+
+      // Normalize spaces
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 export default function VoiceAssistant() {
@@ -324,22 +367,61 @@ export default function VoiceAssistant() {
   const recRef = useRef<any>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
-  function ask(q: string) {
-    if (!q.trim()) return;
-    setMsgs((m) => [...m, { role: 'user', text: q }]);
+  async function ask(q: string) {
+    const question = q.trim();
+
+    if (!question || thinking) return;
+
+    setMsgs((m) => [...m, { role: 'user', text: question }]);
+
     setThinking(true);
-    setTimeout(() => {
-      const a = answer(q);
-      setMsgs((m) => [...m, { role: 'assistant', text: a }]);
-      setThinking(false);
-      speak(a);
-    }, 600);
+
+    let finalAnswer: string;
+
+    try {
+      // 1. Call Gemini FIRST
+      const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ question }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Gemini API unavailable');
+      }
+
+      const data = await response.json();
+
+      if (!data.answer || typeof data.answer !== 'string') {
+        throw new Error('Invalid Gemini response');
+      }
+
+      finalAnswer = data.answer;
+    } catch (error) {
+      console.error('Gemini error:', error);
+
+      // 2. Gemini fails: check existing FAQ
+      finalAnswer = answer(question) ?? FALLBACK;
+    }
+
+    // 3. Display and speak response
+    setMsgs((m) => [...m, { role: 'assistant', text: finalAnswer }]);
+
+    setThinking(false);
+    speak(finalAnswer);
   }
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return;
 
     window.speechSynthesis.cancel();
+
+    // Clean AI response before speech
+    const spokenText = cleanTextForSpeech(text);
+
+    if (!spokenText) return;
 
     const voices = window.speechSynthesis.getVoices();
 
@@ -352,7 +434,7 @@ export default function VoiceAssistant() {
       voices.find((voice) => voice.lang === 'en-IN') ||
       voices.find((voice) => voice.lang.startsWith('en'));
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(spokenText);
 
     if (selectedVoice) {
       utterance.voice = selectedVoice;
