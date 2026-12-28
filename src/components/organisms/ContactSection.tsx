@@ -87,8 +87,9 @@ export function ContactSection() {
   };
 
   return (
-    <section id='CONTACT' className='mx-auto max-w-6xl px-5 py-[72px]'>
+    <section id='CONTACT' className='container  py-[30px]'>
       {/* Heading */}
+
       <div className='mb-12 text-center'>
         <h2 className='text-[2.2rem] font-semibold text-neutral-500'>
           Contact Me
