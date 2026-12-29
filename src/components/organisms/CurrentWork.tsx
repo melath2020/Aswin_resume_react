@@ -55,7 +55,7 @@ export default function CurrentWork() {
   const { company, role, summary, highlights, stack } = CURRENT_WORK;
 
   return (
-    <section id='currently' className='mx-auto px-[5%] py-20'>
+    <section id='currently' className='mx-auto px-[5%] mt-8'>
       <h2 className='sub-title mb-5'>
         Currently Working At
         <div className='line'>
