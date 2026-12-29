@@ -91,9 +91,7 @@ export function ContactSection() {
       {/* Heading */}
 
       <div className='mb-12 text-center'>
-        <h2 className='text-[2.2rem] font-semibold text-neutral-500'>
-          Contact Me
-        </h2>
+        <h1 className='sub-title'>Contact Me</h1>
         <div className='mx-auto my-2.5 flex w-fit'>
           <span className='h-[3px] w-[30px]' style={{ background: accent }} />
           <span className='h-[3px] w-[30px] bg-neutral-400' />
