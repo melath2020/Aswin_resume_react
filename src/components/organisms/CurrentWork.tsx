@@ -11,7 +11,7 @@ type CurrentWorkData = {
 
 const CURRENT_WORK: CurrentWorkData = {
   company: 'AyataCommerce',
-  role: 'Software Engineer (React.js) · Kochi · Since April 2024',
+  role: 'Software Engineer · Kochi · Since April 2024',
   summary:
     'Building frontend experiences for composable and headless commerce solutions.',
   highlights: [
