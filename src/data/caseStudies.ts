@@ -48,9 +48,12 @@ export const caseStudies: CaseStudy[] = [
     'JavaScript',
     'Tailwind CSS',
     'commercetools',
+    'Advance Commerce',
+    'Coveo AI',
+    'Contentstack',
+    'Amplience',
     'REST APIs',
     'TanStack Query',
-    'Git',
   ],
   image: '/assets/composable-commerce-photo.webp',
   result:
