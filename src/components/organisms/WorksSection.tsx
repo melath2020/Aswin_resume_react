@@ -127,7 +127,7 @@ export function WorksSection() {
 
   return (
     <section>
-      <div className='works-section' id='WORKS mb-5'>
+      <div className='works-section' id='WORKS'>
         <Reveal>
           <div className='container '>
             <h1 className='sub-title'>Works</h1>
