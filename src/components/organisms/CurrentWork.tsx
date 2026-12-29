@@ -56,12 +56,12 @@ export default function CurrentWork() {
 
   return (
     <section id='currently' className='mx-auto px-[5%] mt-8'>
-      <h2 className='sub-title mb-5'>
+      <h1 className='sub-title mb-5'>
         Currently Working At
         <div className='line'>
           <div className='color' />
         </div>
-      </h2>
+      </h1>
 
       <article className='grid grid-cols-1 gap-6 border border-orange-100 rounded p-8 transition duration-300  sm:grid-cols-[auto_1fr]'>
         {/* Company Logo */}
